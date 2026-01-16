@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guia STC</title>
+
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;max-width:720px;margin:0 auto;padding:24px;line-height:1.4}
+    .box{border:1px solid #ddd;border-radius:12px;padding:18px;margin:14px 0}
+    .btn{display:inline-block;padding:14px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+    .btn1{background:#111;color:#fff}
+    .btn2{background:#0b66ff;color:#fff}
+    small{color:#666}
+  </style>
+</head>
+<body>
+
+  <h1>STC: por onde começar</h1>
+  <p>Escolha a opção abaixo para continuar.</p>
+
+  <div class="box">
+    <h2>Quero ver como funciona</h2>
+    <p>Entenda o método e veja os detalhes antes de decidir.</p>
+    <a class="btn btn1" id="btn_principal" href="https://go.hotmart.com/H103904230U?dp=1">Acessar a apresentação</a>
+  </div>
+
+  <div class="box">
+    <h2>Falar com alguém (dúvidas)</h2>
+    <p>Se você tem dúvidas antes de comprar, clique abaixo.</p>
+    <a class="btn btn2" id="btn_whats" href="#" rel="nofollow">Tirar dúvidas no WhatsApp</a>
+    <br><br><small>*Atendimento pode demorar alguns minutos.</small>
+  </div>
+
+  <script>
+    const numero = "5581989559679";
+    const msg = encodeURIComponent("Olá! Tenho uma dúvida rápida sobre o STC.");
+    document.getElementById("btn_whats").href = `https://wa.me/${numero}?text=${msg}`;
+  </script>
+
+</body>
+</html>
