@@ -3,105 +3,151 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>STC: por onde começar</title>
+  <title>Guia STC</title>
+
+  <!-- LINKS PRINCIPAIS (já prontos) -->
+  <!-- VSL:      https://meustc.com/?ref=H103904230U -->
+  <!-- HOTMART:  https://go.hotmart.com/H103904230U -->
+  <!-- WHATSAPP: https://wa.me/5581989559679?text=Oi%2C+vim+da+p%C3%A1gina+STC+e+quero+tirar+uma+d%C3%BAvida. -->
+
   <style>
     :root{
-      --bg:#ffffff;
+      --bg:#f6f8fb;
+      --card:#ffffff;
       --text:#0f172a;
       --muted:#475569;
       --line:#e2e8f0;
-      --card:#ffffff;
-      --shadow: 0 10px 30px rgba(2,6,23,.08);
-      --primary:#111827;
-      --primaryText:#ffffff;
-      --wa:#2563eb;
-      --waText:#ffffff;
-      --pill:#f1f5f9;
+      --blue:#2563eb;
+      --dark:#0b1220;
+      --radius:18px;
+      --pink:#f2a3b2;
+      --pinkText:#2b0b12;
     }
     *{box-sizing:border-box}
     body{
-      margin:0; font-family: Arial, Helvetica, sans-serif;
-      background:var(--bg); color:var(--text);
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      padding-bottom: 112px; /* espaço pro sticky no mobile */
     }
-    .wrap{max-width:980px; margin:0 auto; padding:28px 18px 110px;}
+    .wrap{max-width:1100px;margin:0 auto;padding:24px}
     .hero{
-      display:flex; gap:20px; align-items:center; justify-content:space-between;
-      border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:var(--shadow);
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:26px;
+      box-shadow:0 10px 30px rgba(2,6,23,.06);
     }
-    .hero h1{margin:0 0 8px; font-size:34px; line-height:1.1}
-    .hero p{margin:0; color:var(--muted); font-size:16px}
-    .pillrow{margin-top:14px; display:flex; gap:10px; flex-wrap:wrap}
-    .pill{
-      background:var(--pill); border:1px solid var(--line);
-      padding:8px 10px; border-radius:999px; font-size:13px; color:#0f172a;
+    h1{margin:0 0 10px;font-size:42px;line-height:1.05}
+    .sub{margin:0;color:var(--muted);font-size:18px;max-width:780px}
+    .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .chip{
+      padding:10px 14px;border-radius:999px;border:1px solid var(--line);
+      background:#f1f5f9;color:#0f172a;font-size:14px
     }
-    .grid{display:grid; grid-template-columns:1.1fr .9fr; gap:18px; margin-top:18px;}
+
+    .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:18px}
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} }
+
     .card{
-      background:var(--card); border:1px solid var(--line);
-      border-radius:18px; padding:18px; box-shadow:var(--shadow);
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:0 10px 30px rgba(2,6,23,.05);
     }
-    .card h2{margin:0 0 10px; font-size:18px}
-    .small{color:var(--muted); font-size:13px; margin:8px 0 0}
-    .opt{
-      display:flex; flex-direction:column; gap:10px; margin-top:10px;
+    .card h2{margin:0 0 12px;font-size:26px}
+    .opt{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+    .opt input{margin-top:4px;transform:scale(1.1)}
+    .opt b{display:block;font-size:18px}
+    .opt span{display:block;color:var(--muted);margin-top:4px}
+
+    .cta-inline{
+      margin-top:14px;
+      display:grid;
+      gap:12px;
     }
-    .opt label{
-      display:flex; gap:10px; align-items:flex-start;
-      padding:12px; border:1px solid var(--line); border-radius:14px; cursor:pointer;
-      transition:.15s ease;
-    }
-    .opt label:hover{transform:translateY(-1px)}
-    .opt input{margin-top:3px}
-    .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
-    .btn{
-      border:none; cursor:pointer; border-radius:14px;
-      padding:14px 16px; font-weight:700; font-size:15px;
-      display:inline-flex; gap:10px; align-items:center; justify-content:center;
-      text-decoration:none;
-    }
-    .btn-primary{background:var(--primary); color:var(--primaryText); min-width:260px;}
-    .btn-wa{background:var(--wa); color:var(--waText); min-width:260px;}
-    .trust{
-      margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;
-      color:var(--muted); font-size:13px;
-    }
-    .trust span{
-      border:1px solid var(--line); border-radius:999px; padding:7px 10px;
-      background:#fff;
-    }
+
+    .steps{margin:0;padding-left:18px;color:var(--muted);font-size:16px}
     .note{
-      margin-top:12px; font-size:12px; color:var(--muted);
-      border-top:1px dashed var(--line); padding-top:12px;
+      margin-top:10px;
+      color:var(--muted);
+      font-size:14px;
+      border-top:1px dashed var(--line);
+      padding-top:10px;
     }
-    .hide{display:none}
-    .sticky{
-      position:fixed; left:0; right:0; bottom:0;
-      background:rgba(255,255,255,.9);
-      border-top:1px solid var(--line);
-      backdrop-filter: blur(8px);
-      padding:10px 12px;
-      display:flex; justify-content:center;
+
+    .btn{
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      width:100%;
+      padding:16px 18px;
+      border-radius:16px;
+      border:0;
+      cursor:pointer;
+      font-size:18px;
+      font-weight:700;
+      text-decoration:none;
+      user-select:none;
+      text-align:center;
     }
-    .sticky .inner{max-width:980px; width:100%; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
-    .sticky small{display:block; color:var(--muted); text-align:center; margin-top:6px}
-    @media (max-width:860px){
-      .grid{grid-template-columns:1fr}
-      .hero h1{font-size:28px}
-      .btn-primary,.btn-wa{flex:1}
+    .btn-dark{background:var(--dark);color:#fff}
+    .btn-blue{background:var(--blue);color:#fff}
+    .btn-pink{background:var(--pink);color:var(--pinkText)}
+
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 12px;border-radius:999px;border:1px solid var(--line);
+      background:#fff;font-size:14px;color:var(--muted)
+    }
+    .small{
+      margin-top:12px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* Desktop: não usa barra fixa */
+    .cta-sticky{display:none}
+
+    /* Mobile: usa barra fixa e esconde CTA duplicado do card */
+    @media (max-width: 768px){
+      .cta-inline{display:none}
+
+      .cta-sticky{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+        position:fixed;
+        left:0; right:0; bottom:0;
+        padding:10px;
+        background:#fff;
+        box-shadow:0 -10px 30px rgba(0,0,0,.10);
+        z-index:9999;
+      }
+      .btn-sm{
+        padding:14px 12px;
+        border-radius:14px;
+        font-size:16px;
+        font-weight:800;
+      }
+      .buy-full{grid-column:1 / -1;}
     }
   </style>
 </head>
+
 <body>
   <div class="wrap">
+
     <div class="hero">
-      <div>
-        <h1>Antes de decidir, entenda como o STC funciona</h1>
-        <p>Escolha sua situação e veja a apresentação. Se preferir, fale no WhatsApp para tirar dúvidas.</p>
-        <div class="pillrow">
-          <span class="pill">Apresentação rápida</span>
-          <span class="pill">Compra pela Hotmart</span>
-          <span class="pill">Resultados variam</span>
-        </div>
+      <h1>Antes de decidir, entenda como o STC funciona</h1>
+      <p class="sub">
+        Escolha sua situação e veja a apresentação. Se preferir, fale no WhatsApp para tirar dúvidas.
+      </p>
+      <div class="chips">
+        <div class="chip">Apresentação rápida</div>
+        <div class="chip">Compra pela Hotmart</div>
+        <div class="chip">Resultados variam</div>
       </div>
     </div>
 
@@ -109,123 +155,77 @@
       <div class="card">
         <h2>Qual dessas situações mais parece com você?</h2>
 
-        <div class="opt" id="quiz">
-          <label><input type="radio" name="sit" value="barriga" /> <div><b>Minha barriga não vai embora</b><div class="small">Quero entender o método e o passo a passo.</div></div></label>
-          <label><input type="radio" name="sit" value="efeito_sanfona" /> <div><b>Emagreço e depois volto a engordar</b><div class="small">Quero parar o efeito sanfona.</div></div></label>
-          <label><input type="radio" name="sit" value="ansiedade" /> <div><b>Ansiedade / compulsão atrapalha</b><div class="small">Quero orientação e clareza antes de comprar.</div></div></label>
-        </div>
+        <label class="opt">
+          <input type="radio" name="sit" checked />
+          <div>
+            <b>Minha barriga não vai embora</b>
+            <span>Quero entender o método e o passo a passo.</span>
+          </div>
+        </label>
 
-        <div class="actions" id="actions" class="hide">
-          <a class="btn btn-primary" id="btnVsl" href="#" data-pass-params>
-            ▶️ Quero ver a apresentação agora
+        <label class="opt">
+          <input type="radio" name="sit" />
+          <div>
+            <b>Emagreço e depois volto a engordar</b>
+            <span>Quero parar o efeito sanfona.</span>
+          </div>
+        </label>
+
+        <label class="opt">
+          <input type="radio" name="sit" />
+          <div>
+            <b>Ansiedade / compulsão atrapalha</b>
+            <span>Quero orientação e clareza antes de comprar.</span>
+          </div>
+        </label>
+
+        <!-- CTA (desktop) -->
+        <div class="cta-inline">
+          <a class="btn btn-dark" href="https://meustc.com/?ref=H103904230U" target="_blank" rel="noopener">
+            ▶ Quero ver a apresentação agora
           </a>
-          <a class="btn btn-wa" id="btnWa" href="#" data-pass-params>
+
+          <a class="btn btn-blue" href="https://wa.me/5581989559679?text=Oi%2C+vim+da+p%C3%A1gina+STC+e+quero+tirar+uma+d%C3%BAvida." target="_blank" rel="noopener">
             💬 Tirar dúvidas no WhatsApp
           </a>
-        </div>
 
-        <div class="trust">
-          <span>✅ Checkout Hotmart</span>
-          <span>🔒 Compra segura</span>
-          <span>📌 Assista antes de decidir</span>
-        </div>
+          <a class="btn btn-pink" href="https://go.hotmart.com/H103904230U" target="_blank" rel="noopener">
+            🛒 Quero comprar agora (Hotmart)
+          </a>
 
-        <div class="note">
-          <b>Importante:</b> esta página é apenas informativa. Não há promessa de resultado e cada pessoa tem uma experiência diferente.
+          <div class="badges">
+            <div class="badge">✅ Checkout Hotmart</div>
+            <div class="badge">🔒 Compra segura</div>
+            <div class="badge">📌 Assista antes de decidir</div>
+          </div>
+
+          <div class="small">
+            <b>Importante:</b> esta página é apenas informativa. Não há promessa de resultado e cada pessoa tem uma experiência diferente.
+          </div>
         </div>
       </div>
 
       <div class="card">
         <h2>Como seguir (simples)</h2>
-        <p class="small" style="font-size:14px; margin-top:0;">
-          1) Clique em <b>“ver a apresentação”</b><br/>
-          2) Assista e entenda o método<br/>
-          3) Se fizer sentido, avance pelo botão na página (checkout Hotmart)
-        </p>
-        <div class="note" style="margin-top:14px">
+        <ol class="steps">
+          <li>Clique em <b>“ver a apresentação”</b></li>
+          <li>Assista e entenda o método</li>
+          <li>Se fizer sentido, avance para a compra (Hotmart)</li>
+        </ol>
+
+        <div class="note">
           Se o lead estiver inseguro, o WhatsApp ajuda a destravar (lead quente). No frio, o caminho principal é VSL.
         </div>
       </div>
     </div>
   </div>
 
-  <div class="sticky">
-    <div class="inner">
-      <a class="btn btn-primary" id="btnVslSticky" href="#" data-pass-params style="min-width:300px">▶️ Ver apresentação</a>
-      <a class="btn btn-wa" id="btnWaSticky" href="#" data-pass-params style="min-width:300px">💬 WhatsApp</a>
-    </div>
+  <!-- Barra fixa (mobile) -->
+  <div class="cta-sticky">
+    <a class="btn btn-dark btn-sm" href="https://meustc.com/?ref=H103904230U" target="_blank" rel="noopener">▶ Ver VSL</a>
+    <a class="btn btn-blue btn-sm" href="https://wa.me/5581989559679?text=Oi%2C+vim+da+p%C3%A1gina+STC+e+quero+tirar+uma+d%C3%BAvida." target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a class="btn btn-pink btn-sm buy-full" href="https://go.hotmart.com/H103904230U" target="_blank" rel="noopener">🛒 Comprar (Hotmart)</a>
   </div>
 
-  <script>
-    // === CONFIG ===
-    const VSL_URL = "https://meustc.com/?ref=H103904230U"; // VSL com seu ref
-    const WA_NUMBER = "5581989559679"; // +55 + DDD + número
-    const WA_TEXT = "Olá! Vim pela apresentação do STC. Pode me tirar uma dúvida rápida antes de eu decidir?";
-
-    // Mostra botões quando a pessoa escolhe uma opção (microcompromisso)
-    const quiz = document.getElementById("quiz");
-    const actions = document.getElementById("actions");
-    const btnVsl = document.getElementById("btnVsl");
-    const btnWa = document.getElementById("btnWa");
-    const btnVslSticky = document.getElementById("btnVslSticky");
-    const btnWaSticky = document.getElementById("btnWaSticky");
-
-    function getParams(){
-      const p = new URLSearchParams(window.location.search);
-      // mantém UTM, fbclid e o que vier (bom pra rastrear)
-      return p;
-    }
-
-    function buildUrl(base){
-      const p = getParams();
-      const url = new URL(base);
-      // mescla params sem sobrescrever os que já existem no destino
-      p.forEach((v,k)=>{
-        if(!url.searchParams.has(k)) url.searchParams.set(k,v);
-      });
-      return url.toString();
-    }
-
-    function buildWa(){
-      const p = getParams();
-      // passa UTMs também pro Whats como texto (opcional)
-      let extra = "";
-      const src = p.get("utm_source") || "";
-      const camp = p.get("utm_campaign") || "";
-      if(src || camp) extra = ` (utm_source=${src} utm_campaign=${camp})`;
-      const txt = encodeURIComponent(WA_TEXT + extra);
-      return `https://wa.me/${WA_NUMBER}?text=${txt}`;
-    }
-
-    function refreshLinks(sit){
-      // marca a escolha no parâmetro (ajuda na análise)
-      const p = getParams();
-      if(sit) p.set("sit", sit);
-
-      // aplica params na VSL
-      const vsl = new URL(VSL_URL);
-      p.forEach((v,k)=>{
-        if(!vsl.searchParams.has(k)) vsl.searchParams.set(k,v);
-        else vsl.searchParams.set(k, vsl.searchParams.get(k)); // mantém do destino
-      });
-
-      btnVsl.href = vsl.toString();
-      btnVslSticky.href = vsl.toString();
-
-      // WhatsApp
-      const wa = buildWa();
-      btnWa.href = wa;
-      btnWaSticky.href = wa;
-    }
-
-    quiz.addEventListener("change", (e)=>{
-      const sit = e.target.value;
-      refreshLinks(sit);
-      actions.style.display = "flex";
-    });
-
-    // Inicializa sem escolha (links ainda funcionam, mas melhor forçar a escolha)
-    refreshLinks("");
-  </script>
 </body>
 </html>
